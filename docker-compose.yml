@@ -1,0 +1,22 @@
+# Version du format de fichier Docker Compose
+version: '3.8'
+
+services:
+  # L'APPLICATION : C'est le code Python qui va faire le nettoyage (ETL)
+  app-velos:
+    build:
+      # Le point (.) dit à Docker : "Cherche tout le projet ici"
+      context: .
+      #  indique où se trouve la "recette" de construction (le Dockerfile)
+      dockerfile: docker/Dockerfile
+    
+    # LES VOLUMES : Le partage de fichiers entre  PC et Docker
+    volumes:
+      # 1. Le Volume de données (Persistance)
+      # On branche le coffre-fort "data-velos" sur le dossier /app/database du conteneur
+      - ./database:/app/database
+      
+      # 2. Le Volume de fichiers CSV (Lecture)
+      # On lie ton dossier local "./data" (où sont tes CSV sales) au dossier /app/data de Docker
+      - ./data:/app/data
+
